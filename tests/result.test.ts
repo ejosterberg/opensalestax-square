@@ -20,6 +20,8 @@ const sampleEngineResponse: CalculationResult = {
     },
   ],
   disclaimer: 'Calculation only.',
+  shipping: null,
+  coverageWarning: null,
 };
 
 describe('buildResult', () => {
@@ -68,6 +70,8 @@ describe('buildResult', () => {
         },
       ],
       disclaimer: '',
+      shipping: null,
+      coverageWarning: null,
     };
     const got = buildResult(resp, [undefined]);
     expect(got.lines[0]?.jurisdictions).toEqual([]);
