@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-05-19
+
+### Changed
+
+- **CP-9: bumped `@ejosterberg/opensalestax` constraint from `^0.2.0` to
+  `^0.3.0`.** Picks up the new third arg on `client.calculate(addr,
+  lines, shipping?)` plus `CalculationResult.shipping` /
+  `CalculationResult.coverageWarning` response fields, and the
+  `ShippingInput` / `CalculatedShipping` types.
+
+### Notes
+
+- Square Orders model shipping costs via `service_charges` with a
+  `calculation_phase` (e.g. `TOTAL_PHASE`) and a free-form name like
+  "Shipping". Identifying which service-charge entries represent
+  shipping (vs. other fees) requires a name-pattern + amount-money
+  heuristic. The connector currently does NOT extract these as
+  first-class shipping — a future minor release will evaluate adding
+  that detection to unlock per-state shipping-taxability rules from
+  the engine. Today, merchants who include shipping as a line item
+  in the Order get tax computed correctly via the existing line-item
+  path.
+- Engine v0.59.0+ recommended.
+
 ## [0.1.2] - 2026-05-19
 
 ### Changed
