@@ -42,7 +42,7 @@ jobs:
     # token's `environment` claim is populated.
     environment: npm-publish
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.inputs.ref || github.ref }}
 
